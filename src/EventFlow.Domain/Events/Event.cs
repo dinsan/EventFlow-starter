@@ -1,8 +1,10 @@
+using System.Text;
+using System.Text.Json;
 using EventFlow.Domain.Common;
 
 namespace EventFlow.Domain.Events;
 
-public sealed class Event : Entity
+public sealed class Event : Entity, ITenantScoped
 {
     private Event(
         Guid id,
@@ -61,6 +63,21 @@ public sealed class Event : Entity
             throw new ArgumentException("Event payload is required.", nameof(payload));
         }
 
+        var payloadBytes = Encoding.UTF8.GetByteCount(payload);
+        if (payloadBytes > DomainLimits.MaxEventPayloadBytes)
+        {
+            throw new ArgumentException("Event payload cannot exceed 1 MiB.", nameof(payload));
+        }
+
+        try
+        {
+            using var document = JsonDocument.Parse(payload);
+        }
+        catch (JsonException exception)
+        {
+            throw new ArgumentException("Event payload must be valid JSON.", nameof(payload), exception);
+        }
+
         if (string.IsNullOrWhiteSpace(idempotencyKey) || idempotencyKey.Length > 200)
         {
             throw new ArgumentException("Idempotency key must contain 1 to 200 characters.", nameof(idempotencyKey));
@@ -77,8 +94,8 @@ public sealed class Event : Entity
             normalizedType,
             payload,
             idempotencyKey,
-            occurredAt,
-            acceptedAt);
+            occurredAt.ToUniversalTime(),
+            acceptedAt.ToUniversalTime());
     }
 
     public void MarkProcessing()
@@ -110,4 +127,7 @@ public sealed class Event : Entity
 
         Status = EventStatus.CompletedWithFailures;
     }
+
+    public bool BelongsTo(Guid tenantId) =>
+        tenantId != Guid.Empty && TenantId == tenantId;
 }

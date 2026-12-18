@@ -2,7 +2,7 @@ using EventFlow.Domain.Common;
 
 namespace EventFlow.Domain.Endpoints;
 
-public sealed class WebhookEndpoint : Entity
+public sealed class WebhookEndpoint : Entity, ITenantScoped
 {
     private WebhookEndpoint(
         Guid id,
@@ -40,25 +40,9 @@ public sealed class WebhookEndpoint : Entity
             throw new ArgumentException("Tenant ID is required.", nameof(tenantId));
         }
 
-        if (!Uri.TryCreate(destination, UriKind.Absolute, out var uri))
+        if (!TryValidateDestination(destination, allowInsecureHttpForLocalDevelopment, out var uri, out var error))
         {
-            throw new ArgumentException("A valid absolute destination URL is required.", nameof(destination));
-        }
-
-        var isHttps = uri.Scheme.Equals(Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase);
-        var isLocalHttp = allowInsecureHttpForLocalDevelopment
-            && uri.Scheme.Equals(Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase)
-            && (uri.Host.Equals("localhost", StringComparison.OrdinalIgnoreCase)
-                || uri.Host.Equals("127.0.0.1", StringComparison.Ordinal));
-
-        if (!isHttps && !isLocalHttp)
-        {
-            throw new ArgumentException("Destination must use HTTPS.", nameof(destination));
-        }
-
-        if (string.IsNullOrWhiteSpace(uri.Host) || !string.IsNullOrEmpty(uri.UserInfo))
-        {
-            throw new ArgumentException("Destination URL is not allowed.", nameof(destination));
+            throw new ArgumentException(error, nameof(destination));
         }
 
         var normalizedDescription = description?.Trim() ?? string.Empty;
@@ -83,22 +67,51 @@ public sealed class WebhookEndpoint : Entity
         string destination,
         bool allowInsecureHttpForLocalDevelopment = false)
     {
-        if (!Uri.TryCreate(destination, UriKind.Absolute, out var uri))
+        if (!TryValidateDestination(destination, allowInsecureHttpForLocalDevelopment, out var uri, out var error))
         {
-            throw new ArgumentException("A valid absolute destination URL is required.", nameof(destination));
+            throw new ArgumentException(error, nameof(destination));
+        }
+        Destination = uri;
+    }
+
+    public bool BelongsTo(Guid tenantId) =>
+        tenantId != Guid.Empty && TenantId == tenantId;
+
+    private static bool TryValidateDestination(
+        string destination,
+        bool allowInsecureHttpForLocalDevelopment,
+        out Uri uri,
+        out string error)
+    {
+        uri = null!;
+        error = string.Empty;
+
+        if (!Uri.TryCreate(destination, UriKind.Absolute, out var parsedUri))
+        {
+            error = "A valid absolute destination URL is required.";
+            return false;
+        }
+
+        uri = parsedUri;
+        if (string.IsNullOrWhiteSpace(uri.Host) || !string.IsNullOrEmpty(uri.UserInfo))
+        {
+            error = "Destination URL is not allowed.";
+            return false;
         }
 
         var isHttps = uri.Scheme.Equals(Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase);
         var isLocalHttp = allowInsecureHttpForLocalDevelopment
             && uri.Scheme.Equals(Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase)
             && (uri.Host.Equals("localhost", StringComparison.OrdinalIgnoreCase)
-                || uri.Host.Equals("127.0.0.1", StringComparison.Ordinal));
+                || uri.Host.Equals("127.0.0.1", StringComparison.Ordinal)
+                || uri.Host.Equals("::1", StringComparison.Ordinal));
 
-        if ((!isHttps && !isLocalHttp) || !string.IsNullOrEmpty(uri.UserInfo))
+        if (!isHttps && !isLocalHttp)
         {
-            throw new ArgumentException("Destination must use HTTPS and cannot contain URL credentials.", nameof(destination));
+            error = "Destination must use HTTPS.";
+            return false;
         }
 
-        Destination = uri;
+        return true;
     }
 }

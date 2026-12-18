@@ -28,7 +28,7 @@ public sealed class Tenant : Entity
             throw new ArgumentException("Tenant name cannot exceed 120 characters.", nameof(name));
         }
 
-        return new Tenant(Guid.NewGuid(), normalizedName, now);
+        return new Tenant(Guid.NewGuid(), normalizedName, now.ToUniversalTime());
     }
 
     public void Rename(string name)

@@ -1,6 +1,6 @@
 # EventFlow.UnitTests
 
-The test project will be created in Milestone 1 using xUnit.
+The project uses xUnit and references only the Domain project.
 
 Initial test targets:
 - Tenant creation and rename validation.

@@ -47,6 +47,10 @@ against the authenticated principal.
 ## Initial decisions
 
 - Use PostgreSQL as the source of truth.
+- Keep event and delivery payload-related records for 30 days unless a future tenant policy defines otherwise.
+- Limit accepted event payloads to 1 MiB and require valid JSON.
+- Require HTTPS webhook destinations; allow HTTP only for localhost or 127.0.0.1 during explicit local development.
+- Derive tenant scope from the authenticated tenant and enforce it at every tenant-scoped entity boundary.
 - Use RabbitMQ for asynchronous delivery work.
 - Keep Redis optional until a measured use case exists.
 - Use at-least-once message processing and idempotent state transitions.

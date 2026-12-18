@@ -7,8 +7,8 @@ webhook endpoints, retries transient failures, and exposes delivery history.
 
 ## Current milestone
 
-**Milestone 0 — Foundation**: repository structure, domain model, application contracts,
-API health endpoint, local infrastructure, and implementation roadmap.
+**Milestone 1 — Domain model and tests**: tenant isolation rules, webhook destination
+validation, event and delivery lifecycles, payload limits, and domain unit tests.
 
 The initial code is intentionally small. We will implement each capability in a separate,
 reviewable step rather than generating a large, untested application all at once.
@@ -87,7 +87,10 @@ dotnet run --project src/EventFlow.Api
 
 The API currently exposes:
 
+- `GET /docs` — interactive API documentation rendered with Redoc
 - `GET /health` — basic process health check
+- `GET /openapi/v1` — OpenAPI v1 JSON document
+- `GET /openapi/v1.json` — OpenAPI v1 JSON document (explicit JSON extension)
 
 ## Start local dependencies
 

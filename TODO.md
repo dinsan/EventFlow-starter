@@ -15,12 +15,12 @@ Track work with `[ ]` and mark it `[x]` only after implementation and verificati
 
 ## Milestone 1 — Domain model and tests
 
-- [ ] Add domain unit test project and test conventions.
-- [ ] Define tenant identity and tenant isolation rules.
-- [ ] Define endpoint validation (HTTPS by default; explicit local-dev exception).
-- [ ] Define event lifecycle and delivery lifecycle.
-- [ ] Add domain tests for invalid state transitions.
-- [ ] Decide retention and payload-size limits.
+- [x] Add domain unit test project and test conventions.
+- [x] Define tenant identity and tenant isolation rules.
+- [x] Define endpoint validation (HTTPS by default; explicit local-dev exception).
+- [x] Define event lifecycle and delivery lifecycle.
+- [x] Add domain tests for invalid state transitions.
+- [x] Decide retention and payload-size limits.
 
 ## Milestone 2 — Persistence
 
