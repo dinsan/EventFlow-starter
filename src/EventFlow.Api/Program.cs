@@ -11,29 +11,11 @@ var app = builder.Build();
 app.UseExceptionHandler();
 app.MapOpenApi("/openapi/{documentName}.json");
 app.MapOpenApi("/openapi/{documentName}");
-
-app.MapGet("/docs", () => Results.Content(
-    """
-    <!doctype html>
-    <html lang="en">
-      <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>EventFlow API Documentation</title>
-        <style>
-          body { margin: 0; padding: 0; }
-        </style>
-      </head>
-      <body>
-        <redoc spec-url="/openapi/v1.json"></redoc>
-        <script src="https://cdn.redoc.ly/redoc/latest/bundles/redoc.standalone.js"></script>
-      </body>
-    </html>
-    """,
-    "text/html"))
-    .WithName("GetApiDocumentation")
-    .WithSummary("View API documentation with Redoc")
-    .WithTags("System");
+app.UseSwaggerUI(options =>
+{
+    options.SwaggerEndpoint("/openapi/v1.json", "EventFlow API v1");
+    options.RoutePrefix = "docs";
+});
 
 app.MapGet("/", () => Results.Ok(new
     {
