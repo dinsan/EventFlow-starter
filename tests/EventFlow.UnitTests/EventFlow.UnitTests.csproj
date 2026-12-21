@@ -19,6 +19,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\src\Utils\Utils.csproj" />
     <ProjectReference Include="..\..\src\EventFlow.Domain\EventFlow.Domain.csproj" />
   </ItemGroup>
 
