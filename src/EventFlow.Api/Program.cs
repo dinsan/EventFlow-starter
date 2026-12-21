@@ -3,7 +3,7 @@ using EventFlow.Infrastructure;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddProblemDetails();
-builder.Services.AddInfrastructure();
+builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddOpenApi("v1");
 
 var app = builder.Build();

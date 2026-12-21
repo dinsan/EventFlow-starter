@@ -7,4 +7,9 @@
     <ProjectReference Include="..\EventFlow.Application\EventFlow.Application.csproj" />
     <ProjectReference Include="..\EventFlow.Domain\EventFlow.Domain.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.1" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.0" />
+  </ItemGroup>
 </Project>

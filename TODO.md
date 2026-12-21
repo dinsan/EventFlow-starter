@@ -24,13 +24,13 @@ Track work with `[ ]` and mark it `[x]` only after implementation and verificati
 
 ## Milestone 2 — Persistence
 
-- [ ] Add EF Core 10 and Npgsql provider.
-- [ ] Implement `EventFlowDbContext`.
-- [ ] Configure entity mappings, indexes, constraints, and UTC timestamps.
-- [ ] Add initial database migration.
-- [ ] Implement repositories / query services.
-- [ ] Add integration tests against PostgreSQL.
-- [ ] Enforce tenant scoping in every data access path.
+- [x] Add EF Core 10 and Npgsql provider.
+- [x] Implement `EventFlowDbContext`.
+- [x] Configure entity mappings, indexes, constraints, and UTC timestamps.
+- [x] Add initial database migration.
+- [x] Implement repositories / query services.
+- [x] Add integration tests against PostgreSQL.
+- [x] Enforce tenant scoping in every data access path.
 
 ## Milestone 3 — API security and tenant management
 

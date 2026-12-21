@@ -7,8 +7,8 @@ webhook endpoints, retries transient failures, and exposes delivery history.
 
 ## Current milestone
 
-**Milestone 1 — Domain model and tests**: tenant isolation rules, webhook destination
-validation, event and delivery lifecycles, payload limits, and domain unit tests.
+**Milestone 2 — Persistence**: EF Core 10 and PostgreSQL mappings, migrations,
+tenant-scoped repositories, and PostgreSQL integration coverage.
 
 The initial code is intentionally small. We will implement each capability in a separate,
 reviewable step rather than generating a large, untested application all at once.
